@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Poste de luz 💙</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(to bottom, #f0f8ff, #e1f5fe);
+            color: #2c3e50;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+            color: #2980b9;
+            font-size: 3rem;
+            margin-bottom: 30px;
+            animation: fadeIn 2s ease;
+            text-shadow: 0 2px 4px rgba(41, 128, 185, 0.3);
+        }
+        
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #3498db;
+            margin: 30px 0 20px;
+            font-size: 2.2rem;
+            border-bottom: 2px solid #a2d2ff;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        
+        p, li {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: justify;
+            line-height: 1.7;
+        }
+        
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        li {
+            position: relative;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 10px rgba(33, 150, 243, 0.2);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #2196f3;
+        }
+
+        li:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+        
+        li:before {
+            content: "💙";
+            position: absolute;
+            left: -2px;
+            top: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .heart {
+            color: #2980b9;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+            text-shadow: 0 0 10px rgba(41, 128, 185, 0.5);
+        }
+        
+        .section {
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease;
+            background: rgba(240, 248, 255, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(33, 150, 243, 0.1);
+        }
+        
+        .section-with-image {
+            display: grid;
+            grid-template-columns: 1fr 250px;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .section-with-image.reverse {
+            grid-template-columns: 250px 1fr;
+        }
+        
+        .section-content {
+            min-height: 200px;
+        }
+        
+        .floating-img {
+            width: 250px;
+            height: 200px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(33, 150, 243, 0.3);
+            animation: float 6s ease-in-out infinite;
+            object-fit: cover;
+            border: 3px solid #e3f2fd;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            text-align: center;
+            margin-top: 40px;
+            color: #2980b9;
+            padding: 20px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.2);
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: rgba(41, 128, 185, 0.4);
+            animation: floatHearts 12s linear infinite;
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 8px 25px rgba(25, 118, 210, 0.4);
+            margin: 30px 0;
+        }
+        
+        
+        .moments-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 180px;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+            animation: float 6s ease-in-out infinite;
+            border: 3px solid #e3f2fd;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(33, 150, 243, 0.4);
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.3); }
+            60% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        @keyframes floatHearts {
+            0% { 
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(-100px) translateX(calc(-50vw + 100px)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .section-with-image,
+            .section-with-image.reverse {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .floating-img {
+                width: 50px;
+                height: 50px;
+                max-width: 250px;
+                justify-self: center;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            ul {
+                grid-template-columns: 1fr;
+            }
+            
+            
+            .moments-gallery {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .gallery-img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="hearts-container"></div>
+    
+    <div class="container">
+        <h1>Querida Majito <span class="heart">💙</span></h1>
+        
+        <div class="section">
+            <h2>Agradecimiento</h2>
+            <div class="section-with-image">
+                <div class="section-content">
+                    <p>Primero que todo, te quiero agradecer por estar en mi vida, ya que cada día me haces ver lo bonita que es. Quizás no soy el hombre perfecto, pero gracias a ti cada día me esfuerzo por mejorar. Ocupas una gran parte de mi corazón, si no es que todo, y quiero agradecerte por cada cosa que has soportado de mí: mis celos, mis berrinches y todo eso. Gracias por amarme tal y como soy. Sabes que soy malo para expresar con palabras lo que siento, pero solo quiero decirte que muchas gracias por ser el amor de mi vida y espero que nunca te canses de serlo<span class="heart">💙</span>.</p>
+                </div>
+                <img src="./Imagen de WhatsApp 2025-07-24 a las 21.34.22_df2d809d.jpg" alt="Nuestra foto" class="floating-img">
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>¿Cómo te conocí?</h2>
+            <div class="section-with-image reverse">
+                <img src="Imagen de WhatsApp 2025-07-20 a las 20.11.27_21190c79.jpg" alt="Instagram" class="floating-img">
+                <div class="section-content">
+                    <p>Fue de una manera tan rara, jaja. Todo empezó porque te respondí una historia, pero realmente ya te había hablado en una ocasión que yo no recordaba y tú me lo dijiste. La verdad, me pareciste una niña muy interesante cada vez que te conocía. Realmente me llamaste la atención desde marzo, pero nunca me atreví porque creía que me rechazarías. Muchos me dijeron que lo intentara y pues te respondí esa historia, jaja. No me arrepiento de eso porque así conocí al amor de mi vida.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>¿Por qué Tu?</h2>
+            <div class="section-with-image">
+                <div class="section-content">
+                    <p>Por tu forma tan única de ser, tus locuras, tu humor. Te elegí a ti porque supe desde la primera vez que te vi que jamás había sentido algo similar por alguien. La verdad, nunca supe qué es el amor hasta que te conocí. Jamás he estado tanto tiempo intentando algo con alguien porque, como te dije, soy el tipo de persona que, si alguien no me muestra nada claro, simplemente lo dejo ahí. Pero sé que contigo no me equivoqué. Decidí dejar mi ego a un lado para poder conquistarte y demostrarte que todo lo malo que se hablaba de mí era falso. Espero que toda mala idea que tenías sobre mí ya no la tengas, porque creo que ya te demostré que en realidad te amo. Sé que jamás encontraré a una mujer tan perfecta como tú, así que nunca dejaré que te vayas porque eres todo para mí. Por eso te elegí, porque eres todo lo que un día soñé: me amas, me consientes y haces de todo para verme feliz. Por eso eres tú.</p>
+                </div>
+                <img src="Imagen de WhatsApp 2025-08-24 a las 23.38.31_4c3ec624.jpg" alt="Eres especial" class="floating-img">
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Perdón</h2>
+            <div class="section-with-image reverse">
+                <img src="Imagen de WhatsApp 2025-08-24 a las 23.38.31_b28a4965.jpg" alt="Perdón" class="floating-img">
+                <div class="section-content">
+                    <p>Primero que nada, quiero pedirte perdón si en algún momento te he hecho dudar de lo que siento por ti o de lo que me das. Como lo he dicho en muchas ocasiones, soy malo para expresar lo que siento y sé que a veces no te digo las cosas por miedo a que te molestes. Perdón por ser una persona insegura, perdón por ser muy celoso, perdón por ser tan desconfiado y, sobre todo, perdón si no soy lo suficientemente bueno. Sé que a veces te lastimo y no me dices nada, y sé que eso también nos aleja. Sé que hemos tenido más problemas de lo normal estos días y no quiero que eso arruine algo que nos costó tanto. Quiero pedir perdón si en algún momento sientes que te hago a un lado, pero no es así; simplemente mi mente se ocupa en muchas cosas porque sabes que no tengo apoyo de nadie, solamente el tuyo. Hacer todo lo que me toca por ser "adulto" quizás a veces descuida el darte tu lugar, pero quiero que sepas que ante todo eres tú primero. Quizás suene muy exagerado, como lo dices tú, pero créeme que todo lo que digo lo digo de corazón, sin exagerar. Perdón por cada cosa que he hecho mal, perdón por todo el daño que te he causado y, sobre todo, perdón por no ser lo que quizás te gustaría que fuera. Perdón por amarte tan alocadamente y querer tenerte todo el tiempo conmigo.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Lo que me gusta de ti</h2>
+            <ul>
+                <li>Cuando me miras con tu carita de enojada</li>
+                <li>Tus ojitos chinitos</li>
+                <li>Cuando haces esa sonrisita ayyy te ves tan preciosa</li>
+                <li>Tus risas que son imparables ajaja</li>
+                <li>Tus chismes son pocos pero los amo</li>
+                <li>Tu labios tan wonitos que tanto me gustan besar</li>
+                <li>Tu cuerpo tan shicote jiji</li>
+                <li>Tu corazon tan inmeso</li>
+                <li>Tu forma de ser</li>
+                <li>Tu carita toda linda</li>
+                <li>Tus manitas</li>
+                <li>Esa mirada que me haces antes de besarme</li>
+                <li>TODO DE TI ME GUSTA</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>Momentos</h2>
+        <p>Recuerdo el día que nos tomamos nuestra primera foto juntos, un día inolvidable porque la pasamos súper los dos. También la primera vez que fui a tu casa y conocí a toda tu familia; no niego que ese día tenía miedo, pero salió mucho mejor de lo que creí, ya que al parecer me quieren, jiji. Y otro momento fue la última vez que fuimos al McDonald's juntitos; ese día fue tan especial porque, pues, pasaron cosas, jaja, y son recuerdos inolvidables.</p>
+            
+            
+            <div class="moments-gallery">
+                <img src="Imagen de WhatsApp 2025-07-23 a las 18.49.15_f431158a.jpg" alt="Momento especial 1" class="gallery-img">
+                <img src="Imagen de WhatsApp 2025-07-25 a las 21.18.31_d8cf05ec.jpg" alt="Momento especial 2" class="gallery-img">
+                <img src="Imagen de WhatsApp 2025-08-01 a las 23.29.29_65dffad7.jpg" alt="Momento especial 3" class="gallery-img">
+            </div>
+        </div>
+        
+        <div class="final-message">
+        <p>SI LLEGASTE HASTA ACA QUIERO QUE SEPAS QUE ERES LA MUJER DE MI VIDA Y VOY A VIVIR ELIGIEADOTE UNA Y MIL VECES POR QUÉ JAMÁS ME VOY A CANSAR DE AMARTE CON TODA MI ALMA. POR QUE TU ERES MI LUGAR SEGURO ERES MI PAZ Y MI VIDA GRACIAS POR NUNCA IRTE TE AMO MUSHOTEEEE MI BEBE DINDA</p>
+        </div>
+        
+        <div class="signature">
+            Con todo mi amor tu nano <span class="heart">💙</span>
+        </div>
+    </div>
+
+    <script>
+        
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const numberOfHearts = 20;
+            
+            for (let i = 0; i < numberOfHearts; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '💙';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDelay = Math.random() * 12 + 's';
+                heart.style.fontSize = (Math.random() * 15 + 12) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        
+        
+        function animateSections() {
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach((section, index) => {
+                setTimeout(() => {
+                    section.style.opacity = 1;
+                }, index * 400);
+            });
+        }
+        
+        
+        window.addEventListener('load', function() {
+            createHearts();
+            animateSections();
+        });
+    </script>
+</body>
+</html>
